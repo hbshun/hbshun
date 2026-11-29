@@ -1,0 +1,12 @@
+{
+  "name": "hbshun-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-blog.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.7",
+    "yaml": "^2.6.1"
+  }
+}
