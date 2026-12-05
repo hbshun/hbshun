@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邦邦PaL.日记 · 邦邦PaL</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/images/logo.jpg">
+
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/">邦邦PaL</a>
+<a class="book" href="index.html">邦邦PaL.日记</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<input id="toc-toggle" class="toc-toggle" type="checkbox">
+<label for="toc-toggle" class="toc-toggle-label">目录</label>
+<a class="book-link" href="index.html">邦邦PaL.日记</a>
+<nav class="toc">
+<a class="depth-0" href="ch-01a1d550-ba40-7c52-9f86-c9414242b55e.html">吃不吃苦</a>
+<a class="depth-0" href="ch-01a1e4d5-8239-74c3-a429-11d4950f4e33.html">我的时间都去哪儿了</a>
+<a class="depth-0" href="ch-01a1e4bc-a1c1-74b3-84d7-8034044b46e3.html">我的电脑故事</a>
+<a class="depth-0" href="ch-01a1e4b9-e689-7861-85dc-69c407bcbeec.html">为什么卸载小红书</a>
+<a class="depth-0" href="ch-01a227b0-7a6d-7e10-860e-8ac86eca4b80.html">2024-08-26</a>
+<a class="depth-0" href="ch-01a227ae-f6dc-7733-b06f-505ae35f49c1.html">2024-04-16</a>
+<a class="depth-0" href="ch-01a227a8-d5fa-75e2-8547-4a6fc2d54f2e.html">2024-01-24</a>
+<a class="depth-0" href="ch-01a227a7-7089-7363-a4b2-22ad27c01b0c.html">2024-01-13</a>
+<a class="depth-0" href="ch-01a2279c-3c94-7550-a0e5-b28df9931057.html">2024-01-09</a>
+<a class="depth-0" href="ch-01a2279c-7ad2-7181-a693-f65276c3de6e.html">2024-01-01</a>
+<a class="depth-0" href="ch-01a2279e-68a0-7860-996b-fc368dbf3eee.html">区分前台和后台，前端和后端</a>
+<a class="depth-0" href="ch-01a2279a-a579-71a1-a1cd-ec1d939f4b49.html">个人网站和知识库</a>
+<a class="depth-0 active" aria-current="page" href="ch-01a1e4d4-ba7c-7902-90e2-7b6078c6cdff.html">关于知识库，我想要的是什么</a>
+<a class="depth-0" href="ch-01a1e4d4-19ac-7a40-98f4-87e80b1acc20.html">我的职业生涯</a>
+<a class="depth-0" href="ch-01a1e78c-e444-7421-9888-ed7d600dac91.html">在 2023 年又重新用上 macOS 10.15</a>
+<a class="depth-0" href="ch-01a1d4fe-5480-7933-b303-195a5b9a9d23.html">垃圾麦当劳会员</a>
+<a class="depth-0" href="ch-01a1d02a-5e40-7c83-905b-3538525707e4.html">macOS设置电脑名称</a>
+</nav>
+</aside>
+<main class="content">
+<article>
+<h1 class="entry-title">关于知识库，我想要的是什么</h1>
+<p class="entry-date">2023年10月23日 星期一</p>
+<p>心里想的太多了，为什么每次都是在反思自己要做什么，而不是在分享自己做了什么。 不过还是要反思，要不然怎么进步，虽然现在还是在原地打转，但至少在转，而没有停下来。</p>
+<p>关于知识的整理，一直是杂乱的，不知道记在什么地方。 其实当年的Gitbook还是挺好的一个工具，在一个git仓库里，只有纯粹的内容文件，没有杂七杂八的支持文件，比如package.json,node_modules等等这些，只需要一个命令就可以进行构建，预览等等，cli是按装到global目录下的；而且还提供了GUI的编辑器，类似现在的Typora吧。当然也有一些不足的地方，比如首页目录的展示也是markdown文件，配置起来有些乏力。</p>
+<p>我想做的是可以是基于文件系统的数据库系统，每个文件夹是一个仓库，也是一个数据库，可以便于用git管理，git可以跟踪到文件内容的变更。纯文本文件为什么乏力呢，文件系统只提供了简单的文件名和文件内容两个属性吧，可能还有文件创建修改日期等，仅此而已，日期还会经常改变，复制到另一台电脑上，日期就变成了当前时间。为了弥补这个不足，现在用的这个Docusaurus和hexo等，都是在markdown文件的头部有一些配置项之类的部分，叫做Front-matter？如下所示，这部分当然是放在文件内容中的。</p>
+<pre><code>---
+title: Hello World
+date: 2023/7/13 20:46:25
+---
+</code></pre>
+<p>如果用数据库的形式，最简单的方式可能是json/yaml等格式化文本，来保持每个文件的属性，就可以解放正文内容的部分，正文就可以单纯的去写文章了。用这种方式也便于扩展属性，当然它也有自己的不足，比如文档的属性与正文就分离开了，需要去不同的地方编辑，这时就需要一个可视化的编辑器来支持了。就类似，我们使用sql或者可视化IDE来编辑数据库内容一样，底层的数据是如何存储的我们并不关心。</p>
+<ul>
+<li>基于文件系统的数据库系统，便于用git来管理</li>
+<li>文件夹是一个仓库，数据库，根目录会有一个文件或文件夹来表明，例如<code>.git</code>表明这个文件夹是一个git仓库，<code>package.json</code>表明这个文件夹是一个npm模块</li>
+<li>提供工具来管理这个仓库，类似数据库管理系统DBMS，工具同时接口给人来使用</li>
+<li>可视化工具</li>
+</ul>
+<p>想想又复杂了，先从简单的来。</p>
+
+</article>
+<nav class="pager"><a class="pager-prev" href="ch-01a2279a-a579-71a1-a1cd-ec1d939f4b49.html"><span>上一篇</span>个人网站和知识库</a><a class="pager-next" href="ch-01a1e4d4-19ac-7a40-98f4-87e80b1acc20.html"><span>下一篇</span>我的职业生涯</a></nav>
+</main>
+</div>
+</body>
+</html>

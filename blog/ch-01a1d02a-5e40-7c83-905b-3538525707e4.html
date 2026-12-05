@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邦邦PaL.日记 · 邦邦PaL</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/images/logo.jpg">
+
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/">邦邦PaL</a>
+<a class="book" href="index.html">邦邦PaL.日记</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<input id="toc-toggle" class="toc-toggle" type="checkbox">
+<label for="toc-toggle" class="toc-toggle-label">目录</label>
+<a class="book-link" href="index.html">邦邦PaL.日记</a>
+<nav class="toc">
+<a class="depth-0" href="ch-01a1d550-ba40-7c52-9f86-c9414242b55e.html">吃不吃苦</a>
+<a class="depth-0" href="ch-01a1e4d5-8239-74c3-a429-11d4950f4e33.html">我的时间都去哪儿了</a>
+<a class="depth-0" href="ch-01a1e4bc-a1c1-74b3-84d7-8034044b46e3.html">我的电脑故事</a>
+<a class="depth-0" href="ch-01a1e4b9-e689-7861-85dc-69c407bcbeec.html">为什么卸载小红书</a>
+<a class="depth-0" href="ch-01a227b0-7a6d-7e10-860e-8ac86eca4b80.html">2024-08-26</a>
+<a class="depth-0" href="ch-01a227ae-f6dc-7733-b06f-505ae35f49c1.html">2024-04-16</a>
+<a class="depth-0" href="ch-01a227a8-d5fa-75e2-8547-4a6fc2d54f2e.html">2024-01-24</a>
+<a class="depth-0" href="ch-01a227a7-7089-7363-a4b2-22ad27c01b0c.html">2024-01-13</a>
+<a class="depth-0" href="ch-01a2279c-3c94-7550-a0e5-b28df9931057.html">2024-01-09</a>
+<a class="depth-0" href="ch-01a2279c-7ad2-7181-a693-f65276c3de6e.html">2024-01-01</a>
+<a class="depth-0" href="ch-01a2279e-68a0-7860-996b-fc368dbf3eee.html">区分前台和后台，前端和后端</a>
+<a class="depth-0" href="ch-01a2279a-a579-71a1-a1cd-ec1d939f4b49.html">个人网站和知识库</a>
+<a class="depth-0" href="ch-01a1e4d4-ba7c-7902-90e2-7b6078c6cdff.html">关于知识库，我想要的是什么</a>
+<a class="depth-0" href="ch-01a1e4d4-19ac-7a40-98f4-87e80b1acc20.html">我的职业生涯</a>
+<a class="depth-0" href="ch-01a1e78c-e444-7421-9888-ed7d600dac91.html">在 2023 年又重新用上 macOS 10.15</a>
+<a class="depth-0" href="ch-01a1d4fe-5480-7933-b303-195a5b9a9d23.html">垃圾麦当劳会员</a>
+<a class="depth-0 active" aria-current="page" href="ch-01a1d02a-5e40-7c83-905b-3538525707e4.html">macOS设置电脑名称</a>
+</nav>
+</aside>
+<main class="content">
+<article>
+<h1 class="entry-title">macOS设置电脑名称</h1>
+<p class="entry-date">2021年4月6日 星期二</p>
+<p>mac电脑有三个名字：ComputerName，HostName，LocalHostName</p>
+<p><strong>ComputerName电脑名称</strong></p>
+<p>在苹果生态中是：<code>设置-&gt;共享-&gt;电脑名称</code>，想修改的话在这里直接改。</p>
+<ul>
+<li>在自己iCloud的设备管理</li>
+<li>隔空投送中别人看到的设备名称</li>
+</ul>
+<p><img src="assets/e9db1c54-f10f-4feb-97cb-d1f75210ffd7.webp" alt=""></p>
+<h2><strong>LocalHostName本地主机名</strong></h2>
+<p>本地主机名是已<code>.local</code> 结尾的名字，它是给<code>Bonjour</code> 服务用来标记设备的，在修改电脑名称的时候会同步修改，你也点击编辑按钮，单独设置本地主机名。参考链接：<strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://support.apple.com/zh-cn/guide/mac-help/mchlp2322/11.0/mac/11.0">在 Mac 上更改电脑的名称或本地主机名</a></strong></p>
+<h2><strong>HostName</strong></h2>
+<p>而系统还有另外一个名字，apple文档中没有介绍。默认的名字是localhost；</p>
+<ul>
+<li>在终端uname -n得到的是localhost</li>
+<li>在局域网中共享的名字</li>
+<li>类似这种第三方app获取到的名字</li>
+</ul>
+<p><img src="assets/71a7e6ba-cc20-4417-a772-e6055025b8d5.webp" alt=""></p>
+<p>要修改这个名字需要用命令，当然上面两个名字也可以用这个命令修改。下面三条命令分别设置三个名称：</p>
+<pre><code class="language-bash"># 修改电脑名称
+sudo scutil --set ComputerName xxx
+# 修改本地主机名
+sudo scutil --set LocalHostName xxx
+# 修改主机名HostName
+sudo scutil --set HostName xxx
+</code></pre>
+<p>原文链接：<a target="_blank" rel="noopener noreferrer nofollow" href="https://zhuanlan.zhihu.com/p/377854903">https://zhuanlan.zhihu.com/p/377854903</a></p>
+
+</article>
+<nav class="pager"><a class="pager-prev" href="ch-01a1d4fe-5480-7933-b303-195a5b9a9d23.html"><span>上一篇</span>垃圾麦当劳会员</a><span></span></nav>
+</main>
+</div>
+</body>
+</html>
