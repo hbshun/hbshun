@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-31T17:03:41.212Z",
+  "generatedAt": "2026-12-31T17:39:36.239Z",
   "tasks": [
     {
       "key": "exercise",
-      "name": "运动"
+      "name": "强身健体"
     },
     {
       "key": "english",
-      "name": "英语"
+      "name": "语言练习"
     },
     {
       "key": "expression",
-      "name": "表达"
+      "name": "所见所思"
     }
   ],
   "days": {

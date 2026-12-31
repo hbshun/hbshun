@@ -1,60 +1,4 @@
-:root {
-  color-scheme: light dark;
-  --bg: #fbfaf7;
-  --panel: #f3f0ea;
-  --fg: #231f1c;
-  --muted: #8b837a;
-  --line: #e6e0d6;
-  --hover: #efeae2;
-  --accent: #9a5b33;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-read: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", Georgia, "Microsoft YaHei", serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #151413;
-    --panel: #1e1c1a;
-    --fg: #e7e2da;
-    --muted: #9b948b;
-    --line: #2d2a26;
-    --hover: #262320;
-    --accent: #d59a6d;
-  }
-}
-*, *::before, *::after { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-ui);
-  font-size: 15px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.topbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 54px;
-  padding: 0 24px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-.topbar .brand { font-weight: 600; font-size: 14px; letter-spacing: .01em; }
-.topbar .book { color: var(--muted); font-size: 13px; }
-.topbar a.book:hover { color: var(--fg); text-decoration: none; }
-.topbar .book:empty { display: none; }
-.topbar .book::before { content: "/"; margin-right: 10px; color: var(--line); }
-
-.sidebar { padding: 22px 14px 40px 18px; }
+/* 日记页面专属样式。配色变量、字体、顶栏与页面骨架在 assets/site.css，需先引入。 */
 .sidebar .book-link {
   display: block;
   margin-bottom: 14px;
@@ -81,7 +25,6 @@ a:hover { text-decoration: underline; }
 .toc-toggle { display: none; }
 .toc-toggle-label { display: none; }
 
-.content { padding: 26px 0 72px; }
 .content article {
   max-width: 720px;
   font-family: var(--font-read);
@@ -283,7 +226,6 @@ article h1.entry-title { margin-bottom: 1.1em; }
 .home footer { margin-top: 4em; color: var(--muted); font-size: 12px; }
 
 @media (max-width: 979px) {
-  .sidebar { padding: 14px 20px; border-bottom: 1px solid var(--line); }
   .sidebar .book-link { margin-bottom: 10px; font-size: 14px; }
   .toc-toggle-label {
     display: inline-flex;
@@ -300,29 +242,12 @@ article h1.entry-title { margin-bottom: 1.1em; }
   .toc-toggle:checked ~ .toc { display: block; }
   .toc-toggle:not(:checked) ~ .toc { display: none; }
   .sidebar .toc { margin-top: 8px; }
-  .content { padding: 22px 20px 64px; }
   .content article { font-size: 16.5px; }
   .timeline-link { padding: 14px 0; }
 }
 @media (min-width: 980px) {
-  .layout {
-    display: grid;
-    grid-template-columns: 274px minmax(0, 1fr);
-    max-width: 1160px;
-    margin: 0 auto;
-  }
-  .sidebar {
-    position: sticky;
-    top: 54px;
-    align-self: start;
-    max-height: calc(100vh - 54px);
-    overflow-y: auto;
-    border-right: 1px solid var(--line);
-  }
-  .content { padding: 44px 60px 96px; }
   .toc-toggle, .toc-toggle-label { display: none; }
 }
 @media print {
-  .topbar, .sidebar, .pager { display: none; }
-  .content { padding: 0; }
+  .pager { display: none; }
 }

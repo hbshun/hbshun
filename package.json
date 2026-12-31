@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-habits.mjs --journal ../hbshun.journal --out assets/habits.json --pages . && node scripts/build-blog.mjs --journal ../hbshun.journal --out _site"
+    "build": "node scripts/build-habits.mjs --journal ../hbshun.journal --out assets/habits.json && node scripts/build-blog.mjs --journal ../hbshun.journal --out _site"
   },
   "dependencies": {
     "marked": "^15.0.7",
