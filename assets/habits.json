@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-31T17:03:41.212Z",
+  "tasks": [
+    {
+      "key": "exercise",
+      "name": "运动"
+    },
+    {
+      "key": "english",
+      "name": "英语"
+    },
+    {
+      "key": "expression",
+      "name": "表达"
+    }
+  ],
+  "days": {
+    "2026-12-27": {
+      "exercise": false,
+      "english": true,
+      "expression": true
+    }
+  }
+}

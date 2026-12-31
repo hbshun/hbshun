@@ -209,6 +209,10 @@ function build() {
 
   // 站点静态源码
   fs.copyFileSync(path.join(siteDir, 'index.html'), path.join(outDir, 'index.html'));
+  fs.copyFileSync(path.join(siteDir, 'habits.html'), path.join(outDir, 'habits.html'));
+  for (const task of ['exercise', 'english', 'expression']) {
+    fs.copyFileSync(path.join(siteDir, `habit-${task}.html`), path.join(outDir, `habit-${task}.html`));
+  }
   copyRecursive(path.join(siteDir, 'images'), path.join(outDir, 'images'));
   copyRecursive(path.join(siteDir, 'assets'), path.join(outDir, 'assets'));
 

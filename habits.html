@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>习惯打卡 · 邦邦PaL</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    body { padding: 3rem 1rem; }
+    .habits { width: min(1100px, 100%); margin: 0 auto; color: #222; }
+    .habits h1, .habits h2, .habits h3 { color: #1f2933; }
+    .summary { margin: .5rem 0 2rem; color: #666; }
+    .today { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0 2.5rem; }
+    .task-card { border: 1px solid #e4e4e4; border-radius: 10px; padding: 1rem; background: #fff; }
+    .task-card h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+    .task-card p { margin: .35rem 0; color: #555; font-size: .94rem; line-height: 1.55; }
+    .task-card .time { color: #2f855a; font-weight: 600; }
+    .calendar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .month { border: 1px solid #e3e3e3; border-radius: 8px; padding: .8rem; background: #fff; }
+    .month h3 { margin: 0 0 .6rem; font-size: 1rem; }
+    .weekdays, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .weekdays span { font-size: 11px; color: #888; text-align: center; }
+    .day { aspect-ratio: 1; min-height: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 4px; background: #fff; font-size: 12px; color: #555; }
+    .day.empty { border-color: transparent; background: transparent; }
+    .day.level-1 { background: #9be9a8; border-color: #7bc98a; color: #174d2a; font-weight: 600; }
+    .day.level-2 { background: #40c463; border-color: #30a14e; color: #fff; font-weight: 600; }
+    .day.level-3 { background: #216e39; border-color: #1a5a2f; color: #fff; font-weight: 600; }
+    .day.future { background: #fafafa; color: #bbb; }
+    .legend { color: #777; font-size: 12px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main class="habits">
+    <header>
+      <h1>习惯打卡</h1>
+      <p class="summary">每天打开这里，先看今天要做的三件小事；完成后在对话里告诉我，页面会同步成绿色记录。</p>
+    </header>
+
+    <section class="today">
+      <article class="task-card">
+        <h3>运动</h3>
+        <p class="time">15 分钟</p>
+        <p>按七天轮换：心肺启动、壶铃轻摇摆、单杠与背部、下肢轻力量、全身活动、轻松心肺、恢复拉伸。</p>
+      </article>
+      <article class="task-card">
+        <h3>语言练习</h3>
+        <p class="time">10 分钟</p>
+        <p>朗读一段材料，或和我做几分钟对话、复述。状态差可以缩到 5 分钟，不补量。</p>
+      </article>
+      <article class="task-card">
+        <h3>表达与修养</h3>
+        <p class="time">30～60 秒</p>
+        <p>只讲今天的一个观察、收获或困惑。不写稿、不发布，停顿和犹豫都算完成。</p>
+      </article>
+    </section>
+
+    <section id="chart"></section>
+    <p class="legend">颜色越深表示当天完成项越多：浅绿 1 项，中绿 2 项，深绿 3 项。鼠标悬停或长按日期可查看当天完成情况。</p>
+  </main>
+  <script>
+    const tasks = [
+      { key: 'exercise', name: '运动' },
+      { key: 'english', name: '语言练习' },
+      { key: 'expression', name: '表达与修养' }
+    ];
+    const root = document.getElementById('chart');
+    const today = new Date();
+    const year = today.getFullYear();
+    const start = new Date(Date.UTC(year, 0, 1));
+    const end = new Date(Date.UTC(year, 11, 31));
+    const dateKey = (date) => date.toISOString().slice(0, 10);
+
+    function renderCalendar(days) {
+      const section = document.createElement('section');
+      section.innerHTML = '<h2>年度完成热力图</h2>';
+      const calendar = document.createElement('div');
+      calendar.className = 'calendar';
+      for (let month = 0; month < 12; month += 1) {
+        const card = document.createElement('section');
+        card.className = 'month';
+        card.innerHTML = `<h3>${year}年${month + 1}月</h3><div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>`;
+        const grid = document.createElement('div');
+        grid.className = 'days';
+        const first = new Date(Date.UTC(year, month, 1));
+        const leadingBlanks = (first.getUTCDay() + 6) % 7;
+        for (let i = 0; i < leadingBlanks; i += 1) {
+          const blank = document.createElement('span');
+          blank.className = 'day empty';
+          grid.appendChild(blank);
+        }
+        const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        for (let d = 1; d <= count; d += 1) {
+          const date = new Date(Date.UTC(year, month, d));
+          const key = dateKey(date);
+          const record = days[key] || {};
+          const completed = tasks.filter((task) => Boolean(record[task.key]));
+          const level = completed.length;
+          const isFuture = date > today;
+          const cell = document.createElement('span');
+          cell.className = `day${level ? ` level-${level}` : ''}${isFuture ? ' future' : ''}`;
+          cell.textContent = d;
+          const detail = tasks.map((task) => `${task.name}${record[task.key] ? '已完成' : '未完成'}`).join('，');
+          cell.title = `${key}：完成 ${level}/3，${detail}${record.note ? `，${record.note}` : ''}`;
+          grid.appendChild(cell);
+        }
+        card.appendChild(grid);
+        calendar.appendChild(card);
+      }
+      section.appendChild(calendar);
+      return section;
+    }
+
+    fetch('assets/habits.json')
+      .then((response) => response.json())
+      .then((data) => {
+        root.appendChild(renderCalendar(data.days || {}));
+      })
+      .catch(() => {
+        root.textContent = '习惯数据还没有生成。';
+      });
+  </script>
+</body>
+</html>
