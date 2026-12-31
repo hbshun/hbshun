@@ -1,9 +1,9 @@
 name: Publish diary site
 
 on:
-  schedule:
-    # 每天 21:00（北京时间）构建一次
-    - cron: "0 13 * * *"
+  push:
+    tags:
+      - "*"
   workflow_dispatch:
 
 permissions:
