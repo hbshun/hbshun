@@ -1,0 +1,78 @@
+/* 习惯打卡页面专属样式。配色、字体、顶栏在 assets/site.css，需先引入。 */
+:root {
+  --level-1: #9be9a8; --level-1-fg: #174d2a;
+  --level-2: #40c463; --level-2-fg: #0b3d1e;
+  --level-3: #216e39; --level-3-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --level-1: #0e4429; --level-1-fg: #b7e4c7;
+    --level-2: #26a641; --level-2-fg: #062d12;
+    --level-3: #39d353; --level-3-fg: #062d12;
+  }
+}
+
+.habits { max-width: 860px; margin: 0 auto; }
+
+.habits-head { margin-bottom: 2.4em; }
+.habits-head h1 { margin: 0 0 .4em; font-size: 1.9rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
+.habits-head .summary { margin: 0; color: var(--muted); font-size: 14px; }
+
+.habits h2 {
+  margin: 2em 0 .8em;
+  padding-bottom: .25em;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+.habits h2:first-of-type { margin-top: 0; }
+.habits h2 .sub { margin-left: .6em; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+
+.task-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 1.2em 0 2.4em; }
+.task-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.task-card h3 { margin: 0 0 .3em; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.task-card .time { margin: 0 0 .6em; color: var(--accent); font-size: 13px; font-weight: 600; }
+.task-card p { margin: .3em 0; font-size: 14px; line-height: 1.6; }
+
+.calendar { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.month { padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.month h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.weekdays, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.weekdays span { font-size: 11px; color: var(--muted); text-align: center; }
+.day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.day.future { background: transparent; color: var(--line); }
+.day.today { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--fg); font-weight: 600; }
+.day.level-1 { background: var(--level-1); color: var(--level-1-fg); font-weight: 600; }
+.day.level-2 { background: var(--level-2); color: var(--level-2-fg); font-weight: 600; }
+.day.level-3 { background: var(--level-3); color: var(--level-3-fg); font-weight: 600; }
+
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 0 0; color: var(--muted); font-size: 12.5px; }
+.legend .swatch { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--panel); }
+.legend .sw.level-1 { background: var(--level-1); }
+.legend .sw.level-2 { background: var(--level-2); }
+.legend .sw.level-3 { background: var(--level-3); }
+.legend .sw.today { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.empty-state { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 480px) {
+  .calendar { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .habits-head h1 { font-size: 1.6rem; }
+}

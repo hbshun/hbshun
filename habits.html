@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>习惯打卡 · 邦邦PaL</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/habits.css">
+  <link rel="icon" href="/images/logo.jpg">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">邦邦PaL</a>
+    <span class="book">习惯打卡</span>
+  </header>
+
+  <main class="content habits">
+    <header class="habits-head">
+      <h1>习惯打卡</h1>
+      <p class="summary">每天打开这里，先看今天要做的三件小事；完成后在对话里告诉我，页面会同步成绿色记录。</p>
+    </header>
+
+    <section id="today">
+      <h2>今日计划<span class="sub" id="today-date"></span></h2>
+      <div class="task-grid">
+        <article class="task-card">
+          <h3>强身健体</h3>
+          <p class="time">15 分钟</p>
+          <p>按七天轮换：心肺启动、壶铃轻摇摆、单杠与背部、下肢轻力量、全身活动、轻松心肺、恢复拉伸。</p>
+        </article>
+        <article class="task-card">
+          <h3>语言练习</h3>
+          <p class="time">10 分钟</p>
+          <p>朗读一段材料，或和我做几分钟对话、复述。状态差可以缩到 5 分钟，不补量。</p>
+        </article>
+        <article class="task-card">
+          <h3>所见所思</h3>
+          <p class="time">3～5 分钟</p>
+          <p>用自己的话讲几分钟：书里看到的观点、刷到的视频、遇到的人或事、想起的过往经历，或者自己的一个思考。不写稿、不发布，停顿和犹豫都算完成。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="chart"></section>
+    <p class="legend">
+      <span class="swatch"><span class="sw level-1"></span>完成 1 项</span>
+      <span class="swatch"><span class="sw level-2"></span>完成 2 项</span>
+      <span class="swatch"><span class="sw level-3"></span>完成 3 项</span>
+      <span class="swatch"><span class="sw today"></span>今天</span>
+      <span>悬停日期可查看当天的完成情况。</span>
+    </p>
+  </main>
+
+  <script>
+    const DEFAULT_TASKS = [
+      { key: 'exercise', name: '强身健体' },
+      { key: 'english', name: '语言练习' },
+      { key: 'expression', name: '所见所思' }
+    ];
+    const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const root = document.getElementById('chart');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const year = today.getFullYear();
+    const pad = (n) => String(n).padStart(2, '0');
+    // 用本地日期生成 key，避免北京时间凌晨被算成前一天
+    const dateKey = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    const todayKey = dateKey(today);
+
+    document.getElementById('today-date').textContent =
+      `${today.getMonth() + 1}月${today.getDate()}日 ${WEEKDAYS[today.getDay()]}`;
+
+    function renderCalendar(days, tasks) {
+      const section = document.createElement('section');
+      section.innerHTML = `<h2>${year}年完成记录</h2>`;
+      const calendar = document.createElement('div');
+      calendar.className = 'calendar';
+      for (let month = 0; month < 12; month += 1) {
+        const card = document.createElement('section');
+        card.className = 'month';
+        card.innerHTML = `<h3>${month + 1}月</h3><div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>`;
+        const grid = document.createElement('div');
+        grid.className = 'days';
+        const first = new Date(year, month, 1);
+        const leadingBlanks = (first.getDay() + 6) % 7;
+        const count = new Date(year, month + 1, 0).getDate();
+        for (let d = 1; d <= count; d += 1) {
+          const date = new Date(year, month, d);
+          const key = dateKey(date);
+          const record = days[key] || {};
+          const completed = tasks.filter((task) => Boolean(record[task.key]));
+          const level = completed.length;
+          const classes = ['day'];
+          if (level) classes.push(`level-${level}`);
+          if (date > today) classes.push('future');
+          if (key === todayKey) classes.push('today');
+          const cell = document.createElement('span');
+          cell.className = classes.join(' ');
+          cell.textContent = d;
+          if (d === 1 && leadingBlanks) cell.style.gridColumnStart = leadingBlanks + 1;
+          const detail = tasks.map((task) => `${task.name}${record[task.key] ? '已完成' : '未完成'}`).join('，');
+          cell.title = `${key}：完成 ${level}/${tasks.length}，${detail}${record.note ? `，${record.note}` : ''}`;
+          grid.appendChild(cell);
+        }
+        card.appendChild(grid);
+        calendar.appendChild(card);
+      }
+      section.appendChild(calendar);
+      return section;
+    }
+
+    fetch('assets/habits.json')
+      .then((response) => response.json())
+      .then((data) => {
+        const tasks = Array.isArray(data.tasks) && data.tasks.length ? data.tasks : DEFAULT_TASKS;
+        root.appendChild(renderCalendar(data.days || {}, tasks));
+      })
+      .catch(() => {
+        const empty = document.createElement('p');
+        empty.className = 'empty-state';
+        empty.textContent = '习惯数据还没有生成。';
+        root.appendChild(empty);
+      });
+  </script>
+</body>
+</html>
